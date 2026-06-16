@@ -47,4 +47,3 @@ http://localhost:3000
 ## Note
 
 This project does not use a database. The posts are stored in an array on the server, so they reset when the server restarts.
-This README file is used to run the program seperate from a Github deployment
