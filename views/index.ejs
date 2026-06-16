@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matt Blog App</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>Matt Blog App</h1>
+    <p>A simple place to write, edit, and organize blog posts.</p>
+  </header>
+
+  <main>
+    <section class="form-section">
+      <h2>Create a New Post</h2>
+
+      <!-- I use this form to let the user create a blog post. -->
+      <form action="/posts" method="POST">
+        <label for="creator">Creator Name</label>
+        <input type="text" id="creator" name="creator" required>
+
+        <label for="title">Blog Title</label>
+        <input type="text" id="title" name="title" required>
+
+        <label for="category">Category</label>
+        <select id="category" name="category">
+          <% categories.forEach(category => { %>
+            <option value="<%= category %>"><%= category %></option>
+          <% }) %>
+        </select>
+
+        <label for="content">Blog Content</label>
+        <textarea id="content" name="content" rows="5" required></textarea>
+
+        <button type="submit">Create Post</button>
+      </form>
+    </section>
+
+    <section class="posts-section">
+      <h2>Blog Posts</h2>
+
+      <!-- This form is for the category filter feature. -->
+      <form action="/" method="GET" class="filter-form">
+        <label for="filter">Filter by Category</label>
+
+        <select id="filter" name="category" onchange="this.form.submit()">
+          <option value="All" <%= selectedCategory === "All" ? "selected" : "" %>>All</option>
+
+          <% categories.forEach(category => { %>
+            <option value="<%= category %>" <%= selectedCategory === category ? "selected" : "" %>>
+              <%= category %>
+            </option>
+          <% }) %>
+        </select>
+      </form>
+
+      <% if (posts.length === 0) { %>
+        <p class="empty-message">No blog posts have been created yet.</p>
+      <% } %>
+
+      <% posts.forEach(post => { %>
+        <article class="post-card">
+          <p class="category"><%= post.category %></p>
+
+          <h3><%= post.title %></h3>
+
+          <p class="post-info">
+            By <strong><%= post.creator %></strong> on <%= post.createdAt %>
+          </p>
+
+          <p><%= post.content %></p>
+
+          <div class="post-buttons">
+            <a href="/edit/<%= post.id %>">Edit</a>
+
+            <form action="/delete/<%= post.id %>" method="POST">
+              <button type="submit" class="delete-button">Delete</button>
+            </form>
+          </div>
+        </article>
+      <% }) %>
+    </section>
+  </main>
+
+</body>
+</html>
