@@ -47,3 +47,4 @@ http://localhost:3000
 ## Note
 
 This project does not use a database. The posts are stored in an array on the server, so they reset when the server restarts.
+CS386
